@@ -1,0 +1,2006 @@
+{
+  "url": "https://lsa.umich.edu/",
+  "timestamp": "2026-12-17T22:02:48.920Z",
+  "testEngine": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "counts": {
+    "violations": 6,
+    "violationElements": 57,
+    "needsReviewElements": 24,
+    "passedRules": 33
+  },
+  "findings": [
+    {
+      "id": "violation:0:0",
+      "kind": "violation",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".give-online-button"
+      ],
+      "html": "<a href=\"https://giving.umich.edu/um/make-a-gift#!schools-and-colleges_college-of-literature,-science,-and-the-arts\" class=\"give-online-button\">Give Online</a>",
+      "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.94 (foreground color: #ffffff, background color: #1985d1, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+      "checks": [
+        "Element has insufficient color contrast of 3.94 (foreground color: #ffffff, background color: #1985d1, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ]
+    },
+    {
+      "id": "violation:1:0",
+      "kind": "violation",
+      "ruleId": "label-content-name-mismatch",
+      "description": "Elements must have their visible text as part of their accessible name",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.semantics",
+        "wcag21a",
+        "wcag253",
+        "EN-301-549",
+        "EN-9.2.5.3",
+        "RGAAv4",
+        "RGAA-6.1.5"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(2) > .copy.col-xs-12 > .text > .readMoreLink.text"
+      ],
+      "html": "<a href=\"/lsa/news-events/all-news/search-news/winter-commencement-speaker-and-new-lsa-grad-shares-hard-won-suc.html\" class=\"readMoreLink text\" aria-label=\"Read Full Story for Winter Commencement Speaker and New LSA Grad Shares Hard-Won Successes\">Read More</a>",
+      "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+      "checks": [
+        "Text inside the element is not included in the accessible name"
+      ]
+    },
+    {
+      "id": "violation:1:1",
+      "kind": "violation",
+      "ruleId": "label-content-name-mismatch",
+      "description": "Elements must have their visible text as part of their accessible name",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.semantics",
+        "wcag21a",
+        "wcag253",
+        "EN-301-549",
+        "EN-9.2.5.3",
+        "RGAAv4",
+        "RGAA-6.1.5"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(3) > .copy.col-xs-12 > .text > .readMoreLink.text"
+      ],
+      "html": "<a href=\"/lsa/news-events/all-news/search-news/holiday-message-from-dean-ceballo.html\" class=\"readMoreLink text\" aria-label=\"Read Full Story for Holiday Message from Dean Ceballo\">Read More</a>",
+      "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+      "checks": [
+        "Text inside the element is not included in the accessible name"
+      ]
+    },
+    {
+      "id": "violation:2:0",
+      "kind": "violation",
+      "ruleId": "landmark-one-main",
+      "description": "Document should have one main landmark",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=webdriverjs",
+      "target": [
+        "html"
+      ],
+      "html": "<html lang=\"en\" class=\"tc-lsacyan2 aleoHead...\">",
+      "failureSummary": "Fix all of the following:\n  Document does not have a main landmark",
+      "checks": [
+        "Document does not have a main landmark"
+      ]
+    },
+    {
+      "id": "violation:3:0",
+      "kind": "violation",
+      "ruleId": "link-name",
+      "description": "Links must have discernible text",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.name-role-value",
+        "wcag2a",
+        "wcag244",
+        "wcag412",
+        "section508",
+        "section508.22.a",
+        "TTv5",
+        "TT6.a",
+        "EN-301-549",
+        "EN-9.2.4.4",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-6.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=webdriverjs",
+      "target": [
+        ".cmp.cmp-image.aem-GridColumn--md--4:nth-child(1) > .sidePadding-6.imgPadding-6.image-wrap > .themeLink"
+      ],
+      "html": "<a href=\"/lsa/news-events/lsa-magazine/fall-2026/14-surprising-but-true-facts.html\" class=\"themeLink\">",
+      "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+      "checks": [
+        "Element does not have text that is visible to screen readers",
+        "aria-label attribute does not exist or is empty",
+        "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+        "Element has no title attribute",
+        "Element is in tab order and does not have accessible text"
+      ]
+    },
+    {
+      "id": "violation:3:1",
+      "kind": "violation",
+      "ruleId": "link-name",
+      "description": "Links must have discernible text",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.name-role-value",
+        "wcag2a",
+        "wcag244",
+        "wcag412",
+        "section508",
+        "section508.22.a",
+        "TTv5",
+        "TT6.a",
+        "EN-301-549",
+        "EN-9.2.4.4",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-6.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=webdriverjs",
+      "target": [
+        ".cmp.cmp-image.aem-GridColumn--md--4:nth-child(2) > .sidePadding-6.imgPadding-6.image-wrap > .themeLink"
+      ],
+      "html": "<a href=\"/lsa/news-events/lsa-magazine/fall-2026/gentle-giants-the-mountain-gorillas-of-rwanda.html\" class=\"themeLink\">",
+      "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+      "checks": [
+        "Element does not have text that is visible to screen readers",
+        "aria-label attribute does not exist or is empty",
+        "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+        "Element has no title attribute",
+        "Element is in tab order and does not have accessible text"
+      ]
+    },
+    {
+      "id": "violation:3:2",
+      "kind": "violation",
+      "ruleId": "link-name",
+      "description": "Links must have discernible text",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.name-role-value",
+        "wcag2a",
+        "wcag244",
+        "wcag412",
+        "section508",
+        "section508.22.a",
+        "TTv5",
+        "TT6.a",
+        "EN-301-549",
+        "EN-9.2.4.4",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-6.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=webdriverjs",
+      "target": [
+        ".cmp.cmp-image.aem-GridColumn--md--4:nth-child(3) > .sidePadding-6.imgPadding-6.image-wrap > .themeLink"
+      ],
+      "html": "<a href=\"/lsa/news-events/lsa-magazine/fall-2026/the-history-of-human-thought-the-meaning-of-life-and-more-cake.html\" class=\"themeLink\">",
+      "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+      "checks": [
+        "Element does not have text that is visible to screen readers",
+        "aria-label attribute does not exist or is empty",
+        "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+        "Element has no title attribute",
+        "Element is in tab order and does not have accessible text"
+      ]
+    },
+    {
+      "id": "violation:3:3",
+      "kind": "violation",
+      "ruleId": "link-name",
+      "description": "Links must have discernible text",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.name-role-value",
+        "wcag2a",
+        "wcag244",
+        "wcag412",
+        "section508",
+        "section508.22.a",
+        "TTv5",
+        "TT6.a",
+        "EN-301-549",
+        "EN-9.2.4.4",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-6.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=webdriverjs",
+      "target": [
+        ".cmp.cmp-image.aem-GridColumn--md--4:nth-child(4) > .sidePadding-6.imgPadding-6.image-wrap > .themeLink"
+      ],
+      "html": "<a href=\"/lsa/news-events/lsa-magazine/fall-2026/starting-a-collection.html\" class=\"themeLink\">",
+      "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+      "checks": [
+        "Element does not have text that is visible to screen readers",
+        "aria-label attribute does not exist or is empty",
+        "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+        "Element has no title attribute",
+        "Element is in tab order and does not have accessible text"
+      ]
+    },
+    {
+      "id": "violation:4:0",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".header-logo"
+      ],
+      "html": "<div class=\"header-logo col-sm-7 col-xs-12\"><a href=\"/\"><img src=\"/content/dam/michigan-lsa/admin/logos/en-logo.png\" alt=\"U-M College of LSA \" title=\"U-M College of LSA \"></a></div>",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:1",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        "h1"
+      ],
+      "html": "<h1 class=\"hidden-h1\">College of LSA</h1>",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:2",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--md--6.aem-GridColumn--default--hide.aem-GridColumn--md--hide > .image-wrap.cq-dd-image.sidePadding-none > figure > .image > .shine[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"Students in Michigan shirts sit on the steps inside the LSA building.\" src=\"/content/michigan-lsa/en/jcr:content/gridpar/lsa_gridwrapper_1456_1440974871/responsivegrid/image.transform/none/image.png\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:3",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--default--3.aem-GridColumn--default--hide.aem-GridColumn--md--hide"
+      ],
+      "html": "<div class=\"button aem-GridColumn--default--hide aem-GridColumn aem-GridColumn--md--hide aem-GridColumn--md--4 aem-GridColumn--offset--md--0 aem-GridColumn--default--3 aem-GridColumn--offset--default--0\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:4",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa-news-wrap > div:nth-child(1) > h2"
+      ],
+      "html": "<h2>Featured News</h2>",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:5",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(2) > .image.col-xs-12 > .lead-image > div[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"A woman in a blue sweatshirt that says &quot;Michigan&quot; in maize letters sits outside with a laptop computer.\" src=\"/content/michigan-lsa/en/news-events/all-news/search-news/winter-commencement-speaker-and-new-lsa-grad-shares-hard-won-suc/jcr:content/image.transform/reg/image.jpg\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:6",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(2) > .copy.col-xs-12"
+      ],
+      "html": "<div class=\"copy col-xs-12\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:7",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(3) > .image.col-xs-12 > .lead-image > div[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"Dean Ceballo and Moxie her dog. \" src=\"/content/michigan-lsa/en/news-events/all-news/search-news/holiday-message-from-dean-ceballo/jcr:content/featuredImage.transform/reg/image.jpg\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:8",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(3) > .copy.col-xs-12"
+      ],
+      "html": "<div class=\"copy col-xs-12\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:9",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".mobileButtonContainer"
+      ],
+      "html": "<p class=\"hidden-sm hidden-md hidden-lg mobileButtonContainer\">\n        <a href=\"/lsa/news-events/all-news.html\" class=\"theme-button\">All News</a>\n    </p>",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:10",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".support_cta"
+      ],
+      "html": "<div class=\"support_cta aem-GridColumn--default--none aem-GridColumn aem-GridColumn--md--4 aem-GridColumn--offset--default--0 aem-GridColumn--default--4\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:11",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-Grid--xs--12.aem-Grid--12.aem-Grid--default--12 > .responsivegrid.aem-GridColumn--md--4.aem-GridColumn--default--4 > .aem-Grid--4.aem-Grid--default--4.aem-Grid--md--4 > .title.aem-GridColumn--md--4.aem-GridColumn--default--4"
+      ],
+      "html": "<div class=\"title aem-GridColumn aem-GridColumn--md--4 aem-GridColumn--default--4\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:12",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".themeText:nth-child(1) > .hiddentext"
+      ],
+      "html": "<span class=\"hiddentext\">LSA Instagram</span>",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:13",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".themeText:nth-child(2) > .hiddentext"
+      ],
+      "html": "<span class=\"hiddentext\">LSA Facebook</span>",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:14",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".themeText:nth-child(3) > .hiddentext"
+      ],
+      "html": "<span class=\"hiddentext\">LSA Linked In</span>",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:15",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        "a[href$=\"UMichLSA\"]:nth-child(4) > .hiddentext"
+      ],
+      "html": "<span class=\"hiddentext\">LSA Twitter</span>",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:16",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".themeText:nth-child(5) > .hiddentext"
+      ],
+      "html": "<span class=\"hiddentext\">LSA You Tube</span>",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:17",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--md--12.aem-GridColumn--default--6.responsivegrid"
+      ],
+      "html": "<div class=\"responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--md--0 aem-GridColumn--default--6 aem-GridColumn--offset--default--0 aem-GridColumn--md--none aem-GridColumn--md--12\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:18",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--offset--default--1.aem-GridColumn--default--5.aem-GridColumn--md--5"
+      ],
+      "html": "<div class=\"responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--md--0 aem-GridColumn--default--5 aem-GridColumn--md--5 aem-GridColumn--offset--default--1 aem-GridColumn--md--none\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:19",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-Grid--5.aem-Grid--default--5.aem-Grid--md--5 > .aem-GridColumn--default--hide.aem-GridColumn--md--hide.cmp > .image-wrap.cq-dd-image.sidePadding-none > figure > .image > .shine[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"A collage of image. Students sitting in the grass outside, two students indoors, smiling, and walking together.\" src=\"/content/michigan-lsa/en/jcr:content/gridpar/lsa_gridwrapper_5488/responsivegrid/responsivegrid_1586324136/image_copy_copy.transform/none/image.png\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:20",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--default--5.aem-GridColumn--md--5.title"
+      ],
+      "html": "<div class=\"title aem-GridColumn--default--none aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--offset--md--0 aem-GridColumn--default--5 aem-GridColumn--md--5 aem-GridColumn--offset--default--0 aem-GridColumn--xs--12 aem-GridColumn--md--none\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:21",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-Grid--xs--12.aem-Grid--12.aem-Grid--default--12 > .aem-GridColumn--default--5.aem-GridColumn--md--5.responsivegrid > .aem-Grid--5.aem-Grid--default--5.aem-Grid--md--5 > .parbase.aem-GridColumn--default--5.aem-GridColumn--md--5"
+      ],
+      "html": "<div class=\"text parbase aem-GridColumn--default--none aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--offset--md--0 aem-GridColumn--default--5 aem-GridColumn--md--5 aem-GridColumn--offset--default--0 aem-GridColumn--xs--12 aem-GridColumn--md--none\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:22",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-Grid--xs--12.aem-Grid--12.aem-Grid--default--12 > .aem-GridColumn--default--5.aem-GridColumn--md--5.responsivegrid > .aem-Grid--5.aem-Grid--default--5.aem-Grid--md--5 > .aem-GridColumn--md--2.aem-GridColumn--default--2.button"
+      ],
+      "html": "<div class=\"button aem-GridColumn--default--none aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--offset--md--0 aem-GridColumn--offset--default--0 aem-GridColumn--xs--12 aem-GridColumn--md--none aem-GridColumn--default--2 aem-GridColumn--md--2\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:23",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".title.aem-GridColumn--xs--12.aem-GridColumn--xs--none:nth-child(1)"
+      ],
+      "html": "<div class=\"title aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--md--4 aem-GridColumn--offset--md--0 aem-GridColumn--xs--12 aem-GridColumn--default--4 aem-GridColumn--md--none\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:24",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".parbase.text.aem-GridColumn--md--4:nth-child(2)"
+      ],
+      "html": "<div class=\"text parbase aem-GridColumn aem-GridColumn--md--4 aem-GridColumn--default--4\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:25",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".imgPadding-24 > figure > .image > .shine[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"A plasticine relief ...\" src=\"/content/michigan-ls...\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:26",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".title.aem-GridColumn--xs--12.aem-GridColumn--xs--none:nth-child(4)"
+      ],
+      "html": "<div class=\"title aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--md--4 aem-GridColumn--offset--md--0 aem-GridColumn--xs--12 aem-GridColumn--default--4 aem-GridColumn--md--none\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:27",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".parbase.text.aem-GridColumn--md--4:nth-child(5)"
+      ],
+      "html": "<div class=\"text parbase aem-GridColumn aem-GridColumn--md--4 aem-GridColumn--default--4\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:28",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--md--3.aem-GridColumn--default--2.button"
+      ],
+      "html": "<div class=\"button aem-GridColumn--default--none aem-GridColumn aem-GridColumn--md--3 aem-GridColumn--offset--md--0 aem-GridColumn--offset--default--0 aem-GridColumn--md--none aem-GridColumn--default--2\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:29",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".cmp.cmp-image.aem-GridColumn--md--4:nth-child(1) > .sidePadding-6.imgPadding-6.image-wrap > .themeLink > figure > .hoverShine > .shine[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"Text that reads, \"14...\" src=\"/content/michigan-ls...\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:30",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".cmp.cmp-image.aem-GridColumn--md--4:nth-child(2) > .sidePadding-6.imgPadding-6.image-wrap > .themeLink > figure > .hoverShine > .shine[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"Text that reads, \"Ge...\" src=\"/content/michigan-ls...\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:31",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".cmp.cmp-image.aem-GridColumn--md--4:nth-child(3) > .sidePadding-6.imgPadding-6.image-wrap > .themeLink > figure > .hoverShine > .shine[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"Text that reads, \"Th...\" src=\"/content/michigan-ls...\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:32",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".cmp.cmp-image.aem-GridColumn--md--4:nth-child(4) > .sidePadding-6.imgPadding-6.image-wrap > .themeLink > figure > .hoverShine > .shine[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"Text that reads, \"Starting a Collection\" over blue-gloved hands hold a coast horned lizard.\" src=\"/content/michigan-lsa/en/jcr:content/gridpar/lsa_gridwrapper_1286_496328022/responsivegrid/responsivegrid_copy/responsivegrid_651179799/image_copy_166194805.transform/none/image.png\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:33",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--md--8.aem-GridColumn--default--8.title"
+      ],
+      "html": "<div class=\"title aem-GridColumn--default--none aem-GridColumn--offset--xs--0 aem-GridColumn--md--8 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--default--8 aem-GridColumn--offset--md--0 aem-GridColumn--offset--default--0 aem-GridColumn--xs--12 aem-GridColumn--md--none\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:34",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(1) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > div[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"Two LSA professors have created a research-backed card game and workbook that’s getting people talking across differences.\" src=\"/content/michigan-lsa/en/news-events/lsa-magazine/fall-2026/more-stories/learn-to-play-play-to-learn/jcr:content/featuredImage.transform/reg_square/image.jpg\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:35",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(1) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-rollover.inline"
+      ],
+      "html": "<div class=\"tile-rollover inline\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:36",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(2) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > div[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"Communications Profe...\" src=\"/content/michigan-ls...\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:37",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(2) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-rollover.inline"
+      ],
+      "html": "<div class=\"tile-rollover inline\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:38",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(3) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > div[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"… with Prof. Marin C...\" src=\"/content/michigan-ls...\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:39",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(3) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-rollover.inline"
+      ],
+      "html": "<div class=\"tile-rollover inline\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:40",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(4) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > div[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"The legal profession...\" src=\"/content/michigan-ls...\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:41",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(4) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-rollover.inline"
+      ],
+      "html": "<div class=\"tile-rollover inline\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:42",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(5) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > div[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"U-M anthropologist a...\" src=\"/content/michigan-ls...\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:43",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(5) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-rollover.inline"
+      ],
+      "html": "<div class=\"tile-rollover inline\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:44",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(6) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > div[data-picture=\"\"] > img"
+      ],
+      "html": "<img alt=\"We are strengthening the support structures that help every student thrive.\" src=\"/content/michigan-lsa/en/news-events/lsa-magazine/fall-2026/more-stories/deans-note-setting-the-foundation/jcr:content/featuredImage.transform/reg_square/image.jpg\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:45",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(6) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-rollover.inline"
+      ],
+      "html": "<div class=\"tile-rollover inline\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:46",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--offset--xs--2"
+      ],
+      "html": "<div class=\"button aem-GridColumn--default--hide aem-GridColumn--offset--xs--2 aem-GridColumn aem-GridColumn--offset--md--2 aem-GridColumn--md--hide aem-GridColumn--xs--none aem-GridColumn--offset--default--2 aem-GridColumn--xs--8 aem-GridColumn--default--2 aem-GridColumn--md--2\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:4:47",
+      "kind": "violation",
+      "ruleId": "region",
+      "description": "All page content should be contained by landmarks",
+      "axeImpact": "moderate",
+      "tags": [
+        "cat.keyboard",
+        "best-practice",
+        "RGAAv4",
+        "RGAA-9.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+      "target": [
+        ".footer-wrap"
+      ],
+      "html": "<div class=\"footer-wrap\">",
+      "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+      "checks": [
+        "Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "violation:5:0",
+      "kind": "violation",
+      "ruleId": "tabindex",
+      "description": "Elements should not have tabindex greater than zero",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.keyboard",
+        "best-practice"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=webdriverjs",
+      "target": [
+        ".skipToContent"
+      ],
+      "html": "<a href=\"#content\" tabindex=\"1\" class=\"skipToContent\">Skip to Content</a>",
+      "failureSummary": "Fix any of the following:\n  Element has a tabindex greater than 0",
+      "checks": [
+        "Element has a tabindex greater than 0"
+      ]
+    },
+    {
+      "id": "needs-review:0:0",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".text-wrap.sidePadding-none.imagePadding > div > h2 > b"
+      ],
+      "html": "<b>Get Ready to Go Blue!</b>",
+      "failureSummary": "Fix any of the following:\n  Element's contrast could not be determined because it uses complex text shadows",
+      "checks": [
+        "Element's contrast could not be determined because it uses complex text shadows"
+      ]
+    },
+    {
+      "id": "needs-review:0:1",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".tc-ummaize > .theme-bg > .textSide-6.theme-hover-effect.lsa-button-click"
+      ],
+      "html": "<a href=\"https://lsa.umich.edu/lsa/prospective-students/undergraduate/admissions.html?utm_source=LSA&amp;utm_medium=website&amp;utm_content=homepage-hero\" class=\"btn center  lsa-button-click textSide-6 textTopBottomPadding-12 theme-hover-effect\">\n          Read More\n      </a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:2",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(2) > .copy.col-xs-12 > h3 > .articleTitle.themeLink.themeText"
+      ],
+      "html": "<a href=\"/lsa/news-events/all-news/search-news/winter-commencement-speaker-and-new-lsa-grad-shares-hard-won-suc.html\" class=\"articleTitle themeLink themeText\">Winter Commencement Speaker and New LSA Grad Shares Hard-Won Successes</a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:3",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(2) > .copy.col-xs-12 > p"
+      ],
+      "html": "<p style=\"\">Alaina Mitchell decided to go to college in her early 30s, then was met with a series of challenges—some wonderful, some scary, and all life-changing.</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:4",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(2) > .copy.col-xs-12 > .text > .readMoreLink.text"
+      ],
+      "html": "<a href=\"/lsa/news-events/all-news/search-news/winter-commencement-speaker-and-new-lsa-grad-shares-hard-won-suc.html\" class=\"readMoreLink text\" aria-label=\"Read Full Story for Winter Commencement Speaker and New LSA Grad Shares Hard-Won Successes\">Read More</a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:5",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(3) > .copy.col-xs-12 > h3 > .articleTitle.themeLink.themeText"
+      ],
+      "html": "<a href=\"/lsa/news-events/all-news/search-news/holiday-message-from-dean-ceballo.html\" class=\"articleTitle themeLink themeText\">Holiday Message from Dean Ceballo</a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:6",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(3) > .copy.col-xs-12 > p"
+      ],
+      "html": "<p style=\"\">In a video message to the LSA community, Dean Rosario Ceballo is joined by her dog, Moxie, to send warmest wishes for a holiday season filled with peace, joy, and gratitude.\n</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:7",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".story.col-sm-6.col-xs-12:nth-child(3) > .copy.col-xs-12 > .text > .readMoreLink.text"
+      ],
+      "html": "<a href=\"/lsa/news-events/all-news/search-news/holiday-message-from-dean-ceballo.html\" class=\"readMoreLink text\" aria-label=\"Read Full Story for Holiday Message from Dean Ceballo\">Read More</a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:8",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".description"
+      ],
+      "html": "<p class=\"description\">\n\t\t\t\tLSA is the place for foundational knowledge where creative thinkers engage with a complex, diverse, and changing world. We need your support to fuel our innovative environment, invest in the brightest people, and advance tomorrow’s breakthroughs.\n\t\t\t</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+      "checks": [
+        "Element's background color could not be determined due to a background image"
+      ]
+    },
+    {
+      "id": "needs-review:0:9",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".learn-more-button"
+      ],
+      "html": "<a href=\"/lsa/support-lsa.html\" class=\"learn-more-button\">Learn More</a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+      "checks": [
+        "Element's background color could not be determined due to a background image"
+      ]
+    },
+    {
+      "id": "needs-review:0:10",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--md--9 > .text-wrap > div > p"
+      ],
+      "html": "<p><i>for the foundational knowledge and experience</i> to ignite purposeful change</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+      "checks": [
+        "Element's background color could not be determined due to a background image"
+      ]
+    },
+    {
+      "id": "needs-review:0:11",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        "p > i"
+      ],
+      "html": "<i>for the foundational knowledge and experience</i>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+      "checks": [
+        "Element's background color could not be determined due to a background image"
+      ]
+    },
+    {
+      "id": "needs-review:0:12",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--md--12.aem-GridColumn--default--6.parbase > .text-wrap > div > p"
+      ],
+      "html": "<p>Look to Michigan.</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+      "checks": [
+        "Element's background color could not be determined due to a background image"
+      ]
+    },
+    {
+      "id": "needs-review:0:13",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".lsa-accssibility-text-color-light-override > div > p"
+      ],
+      "html": "<p>LSA is the place where creative thinkers engage with a complex, diverse, and changing world. See how your support can make an impact on what’s next, for a better tomorrow.</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+      "checks": [
+        "Element's background color could not be determined due to a background image"
+      ]
+    },
+    {
+      "id": "needs-review:0:14",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".textSide-12"
+      ],
+      "html": "<a href=\"https://lsa.umich.edu/lsa/look-to-michigan/\" class=\"btn center  lsa-button-click textSide-12 textTopBottomPadding-12 theme-hover-effect\">\n          Learn More\n      </a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:15",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".flat.button-wrap.sidePadding-none > .theme-bg > .textSide-6.theme-hover-effect.lsa-button-click"
+      ],
+      "html": "<a href=\"/lsa/prospective-students/undergraduate/student-life.html\" class=\"btn center  lsa-button-click textSide-6 textTopBottomPadding-12 theme-hover-effect\">\n          Experience Student Life\n      </a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:16",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".aem-GridColumn--md--3.aem-GridColumn--default--2.button > .flat.button-wrap.tc-lsacyan2 > .theme-bg > .textSide-6.theme-hover-effect.lsa-button-click"
+      ],
+      "html": "<a href=\"/lsa/news-events/lsa-magazine/fall-2026.html\" class=\"btn center  lsa-button-click textSide-6 textTopBottomPadding-12 theme-hover-effect\">\n          Read Full Magazine\n      </a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    },
+    {
+      "id": "needs-review:0:17",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(1) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-overlay.inline > .bottom > .tile-title[aria-hidden=\"true\"]"
+      ],
+      "html": "<p class=\"tile-title\" aria-hidden=\"true\">Learn to Play, Play to Learn</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+      "checks": [
+        "Element's background color could not be determined due to a pseudo element"
+      ]
+    },
+    {
+      "id": "needs-review:0:18",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(2) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-overlay.inline > .bottom > .tile-title[aria-hidden=\"true\"]"
+      ],
+      "html": "<p class=\"tile-title\" aria-hidden=\"true\">Be Real: The Art of Being Authentic Online</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+      "checks": [
+        "Element's background color could not be determined due to a pseudo element"
+      ]
+    },
+    {
+      "id": "needs-review:0:19",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(3) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-overlay.inline > .bottom > .tile-title[aria-hidden=\"true\"]"
+      ],
+      "html": "<p class=\"tile-title\" aria-hidden=\"true\">5 Questions …</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+      "checks": [
+        "Element's background color could not be determined due to a pseudo element"
+      ]
+    },
+    {
+      "id": "needs-review:0:20",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(4) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-overlay.inline > .bottom > .tile-title[aria-hidden=\"true\"]"
+      ],
+      "html": "<p class=\"tile-title\" aria-hidden=\"true\">The Classical Jurisprudent</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+      "checks": [
+        "Element's background color could not be determined due to a pseudo element"
+      ]
+    },
+    {
+      "id": "needs-review:0:21",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(5) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-overlay.inline > .bottom > .tile-title[aria-hidden=\"true\"]"
+      ],
+      "html": "<p class=\"tile-title\" aria-hidden=\"true\">The Restoration of a Resting Place</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+      "checks": [
+        "Element's background color could not be determined due to a pseudo element"
+      ]
+    },
+    {
+      "id": "needs-review:0:22",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(6) > .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 > .lsa-tile.theme-bg > div > .tile-item.with-image > .tile-overlay.inline > .bottom > .tile-title[aria-hidden=\"true\"]"
+      ],
+      "html": "<p class=\"tile-title\" aria-hidden=\"true\">Dean’s Note: Setting the Foundation</p>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+      "checks": [
+        "Element's background color could not be determined due to a pseudo element"
+      ]
+    },
+    {
+      "id": "needs-review:0:23",
+      "kind": "needs-review",
+      "ruleId": "color-contrast",
+      "description": "Elements must meet minimum color contrast ratio thresholds",
+      "axeImpact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+      "target": [
+        ".classic > .theme-bg > .textSide-6.lsa-button-click[href$=\"all-news.html\"]"
+      ],
+      "html": "<a href=\"/lsa/news-events/all-news.html\" class=\"btn center  lsa-button-click textSide-6 textTopBottomPadding-12 \">\n          All News\n      </a>",
+      "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+      "checks": [
+        "Element's background color could not be determined because it is overlapped by another element"
+      ]
+    }
+  ]
+}

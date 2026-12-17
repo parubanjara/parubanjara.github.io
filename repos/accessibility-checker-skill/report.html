@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility report — https://lsa.umich.edu/</title>
+<style>
+  :root { font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17263b; background: #f5f7fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .shell { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+  a { color: #174d83; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+  a:hover { color: #0d365e; }
+  a:focus-visible { outline: 3px solid #bd5b00; outline-offset: 4px; border-radius: 2px; }
+  .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 10; padding: .55rem .8rem; background: #fff; }
+  .skip-link:focus { top: 1rem; }
+  .report-header { background: #fff; border-bottom: 1px solid #dce4ed; }
+  .report-header .shell { padding-block: 2.7rem 1.8rem; }
+  .eyebrow { margin: 0 0 .5rem; color: #48627e; font-size: .76rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { margin-bottom: .75rem; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.14; letter-spacing: -.035em; }
+  h2 { margin-bottom: .95rem; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.02em; }
+  h3 { font-size: 1.13rem; line-height: 1.35; }
+  .page-address { margin: 0 0 1.4rem; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .report-meta { display: flex; flex-wrap: wrap; gap: .35rem 1.7rem; margin: 0; color: #4b5f76; font-size: .9rem; }
+  .report-meta div { display: flex; gap: .4rem; }
+  .report-meta dt { font-weight: 700; }
+  .report-meta dd { margin: 0; }
+  .section-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid #e8edf3; font-size: .9rem; font-weight: 650; }
+  main.shell { padding-block: 2.2rem 5rem; }
+  main section { margin-bottom: 2.6rem; }
+  .section-intro { max-width: 67ch; color: #4b5f76; }
+  .notice { max-width: 78ch; padding: .85rem 1rem; background: #eaf2f9; border-left: 4px solid #356a9f; border-radius: .2rem; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 1.5rem 0; }
+  .stat { min-height: 7.6rem; padding: 1rem 1.1rem; background: #fff; border: 1px solid #dce4ed; border-radius: .55rem; }
+  .stat strong { display: block; font-size: 2.1rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat span { display: block; margin-top: .45rem; color: #4b5f76; font-size: .88rem; line-height: 1.35; }
+  .source-files { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .9rem; }
+  .source-files strong { width: 100%; }
+  .assessment { padding: 1.55rem 1.75rem; background: #fff; border: 1px solid #dce4ed; border-radius: .65rem; }
+  .assessment p:last-child { max-width: 85ch; margin-bottom: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .table-hint { display: none; margin: 0 0 .5rem; color: #405772; font-size: .85rem; }
+  .table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #d6e0eb; border-radius: .65rem; background: #fff; }
+  .table-scroll:focus-visible { outline: 3px solid #bd5b00; outline-offset: 3px; }
+  .priority-table { width: 100%; min-width: 54rem; border-collapse: collapse; table-layout: fixed; font-size: .91rem; line-height: 1.45; }
+  .rank-col { width: 4.1rem; }
+  .finding-col { width: 25%; }
+  .rating-col { width: 7.9rem; }
+  .priority-table th, .priority-table td { padding: .9rem .8rem; border-bottom: 1px solid #dce4ed; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .priority-table thead th { background: #eaf0f6; color: #273e59; font-size: .77rem; font-weight: 750; letter-spacing: .03em; }
+  .priority-table tbody tr:last-child > * { border-bottom: 0; }
+  .priority-table tbody tr:nth-child(even) > :not(.severity-cell) { background: #fafbfd; }
+  .rank-cell { color: #435d78; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .finding-cell { font-weight: 700; }
+  .finding-status { display: block; margin-top: .4rem; color: #50657d; font-size: .79rem; font-weight: 550; }
+  .severity-cell { font-weight: 750; }
+  .severity-critical { background: #fdecef; color: #75222e; }
+  .severity-serious { background: #fff0df; color: #743d0b; }
+  .severity-moderate { background: #fff8dc; color: #685000; }
+  .severity-minor { background: #edf4fa; color: #214d77; }
+  .severity-neutral { background: #eef1f5; color: #40546a; }
+  .rationale-cell { color: #384e66; }
+  .finding { padding: 1.55rem 1.75rem; margin: 0 0 1rem; background: #fff; border: 1px solid #dce4ed; border-radius: .65rem; scroll-margin-top: 1rem; }
+  .finding h3 { margin-bottom: 1rem; }
+  .finding p { max-width: 85ch; margin-bottom: .8rem; }
+  .finding p:first-of-type { padding: .8rem .9rem; background: #f2f6fa; border-radius: .3rem; }
+  .finding strong { color: #243d58; }
+  pre { max-width: 100%; overflow-x: auto; padding: .9rem 1rem; background: #f5f7fa; border: 1px solid #e0e6ee; border-radius: .35rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  code { font: .85em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  @media (max-width: 48rem) { .shell { width: min(100% - 2rem, 70rem); } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .assessment, .finding { padding: 1.2rem; } .table-hint { display: block; } }
+  @media (max-width: 32rem) { .stats { grid-template-columns: 1fr 1fr; } .stat { min-height: 6.8rem; padding: .8rem; } }
+  @media print { :root { background: #fff; } .shell { width: 100%; } .section-nav, .source-files { display: none; } .assessment, .finding, .stat, .priority-table tr { break-inside: avoid; } .table-scroll { overflow: visible; } .priority-table { min-width: 0; font-size: .78rem; } .priority-table th, .priority-table td { padding: .45rem; } }
+</style></head><body>
+<a class="skip-link" href="#report-content">Skip to report content</a>
+<header class="report-header"><div class="shell"><p class="eyebrow">Accessibility audit · Single page</p><h1>Accessibility report</h1><p class="page-address"><a href="https://lsa.umich.edu/">https://lsa.umich.edu/</a></p><dl class="report-meta"><div><dt>Scanned</dt><dd><time datetime="2026-12-17T22:02:48.920Z">2026-12-17 22:02 UTC</time></dd></div><div><dt>Engine</dt><dd>axe-core 4.14.1</dd></div></dl><nav class="section-nav" aria-label="Report sections"><a href="#scope">Overview</a><a href="#evaluation">Assessment</a><a href="#priorities">Priorities</a><a href="#all-findings">All findings</a></nav></div></header>
+<main id="report-content" class="shell">
+<section aria-labelledby="scope"><p class="eyebrow">01 / Overview</p><h2 id="scope">Scan overview</h2>
+<p class="notice">This is an automated scan of one page, followed by LLM assessment of the reported items. It does not establish WCAG conformance. Manual testing is still needed.</p>
+<div class="stats"><div class="stat"><strong>57</strong><span>Affected elements</span></div><div class="stat"><strong>6</strong><span>Failed rules</span></div><div class="stat"><strong>24</strong><span>Elements needing review</span></div><div class="stat"><strong>33</strong><span>Passed rules</span></div></div>
+<div class="source-files"><strong>Source files</strong><a href="axe-results.json">Raw axe JSON</a><a href="findings.json">Findings JSON</a><a href="assessment.json">LLM assessment JSON</a></div></section>
+<section class="assessment" aria-labelledby="evaluation"><p class="eyebrow">02 / Assessment</p><h2 id="evaluation">LLM evaluation</h2><p>The LSA homepage scan found six axe violation rules affecting 57 elements and 24 contrast items needing manual review. The clearest task barriers are four magazine links with no accessible name. A missing main landmark accounts for many repeated region findings. One Give Online contrast failure was measured; other contrast concerns are unconfirmed. Priorities reflect likely impact on navigation and key homepage actions, not a WCAG conformance determination.</p></section>
+<section aria-labelledby="priorities"><p class="eyebrow">03 / Priority comparison</p><h2 id="priorities">Top 5 priorities</h2><p class="section-intro">Compare axe impact with the LLM's contextual severity and brief reasoning. Select a finding to read its full evidence and suggested fix below. A needs review result is not a confirmed violation.</p><p class="table-hint">Scroll the table horizontally to compare both ratings and read the rationale.</p>
+<div class="table-scroll" role="region" aria-label="Priority comparison table" tabindex="0">
+  <table class="priority-table">
+    <caption class="sr-only">Top 5 findings with axe impact, LLM severity, and a brief LLM rationale</caption>
+    <colgroup><col class="rank-col"><col class="finding-col"><col class="rating-col"><col class="rating-col"><col class="rationale-col"></colgroup>
+    <thead><tr><th scope="col">Rank</th><th scope="col">Finding</th><th scope="col">Axe impact</th><th scope="col">LLM severity</th><th scope="col">LLM rationale</th></tr></thead>
+    <tbody><tr><td class="rank-cell">1</td><th scope="row" class="finding-cell"><a href="#violation:3:0">Links must have discernible text</a><span class="finding-status">Violation</span></th><td class="severity-cell severity-serious">Serious</td><td class="severity-cell severity-serious">Serious</td><td class="rationale-cell">Unnamed link to “14 Surprising but True Facts” blocks destination identification for screen-reader users.</td></tr>
+<tr><td class="rank-cell">2</td><th scope="row" class="finding-cell"><a href="#violation:3:1">Links must have discernible text</a><span class="finding-status">Violation</span></th><td class="severity-cell severity-serious">Serious</td><td class="severity-cell severity-serious">Serious</td><td class="rationale-cell">Unnamed link to “Gentle Giants: The Mountain Gorillas of Rwanda” blocks destination identification for screen-reader users.</td></tr>
+<tr><td class="rank-cell">3</td><th scope="row" class="finding-cell"><a href="#violation:3:2">Links must have discernible text</a><span class="finding-status">Violation</span></th><td class="severity-cell severity-serious">Serious</td><td class="severity-cell severity-serious">Serious</td><td class="rationale-cell">Unnamed link to “The History of Human Thought, the Meaning of Life, and More Cake” blocks destination identification for screen-reader users.</td></tr>
+<tr><td class="rank-cell">4</td><th scope="row" class="finding-cell"><a href="#violation:3:3">Links must have discernible text</a><span class="finding-status">Violation</span></th><td class="severity-cell severity-serious">Serious</td><td class="severity-cell severity-serious">Serious</td><td class="rationale-cell">Unnamed link to “Starting a Collection” blocks destination identification for screen-reader users.</td></tr>
+<tr><td class="rank-cell">5</td><th scope="row" class="finding-cell"><a href="#violation:2:0">Document should have one main landmark</a><span class="finding-status">Violation</span></th><td class="severity-cell severity-moderate">Moderate</td><td class="severity-cell severity-moderate">Moderate</td><td class="rationale-cell">Missing main landmark hinders direct navigation to primary content.</td></tr></tbody>
+  </table>
+</div></section>
+<section aria-labelledby="all-findings"><p class="eyebrow">04 / Detailed findings</p><h2 id="all-findings">All findings</h2><p class="section-intro">Each finding keeps axe impact separate from the LLM severity assessment and includes the evidence and recommended next step.</p><article id="violation:3:0" class="finding">
+      <h3>1. Links must have discernible text</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Serious · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/link-name?application=webdriverjs">link-name</a> · <strong>WCAG tags:</strong> WCAG 2.0 A, WCAG 2.4.4, WCAG 4.1.2</p>
+      <p><strong>Element:</strong> <code>[&quot;.cmp.cmp-image.aem-GridColumn--md--4:nth-child(1) &gt; .sidePadding-6.imgPadding-6.image-wrap &gt; .themeLink&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/lsa-magazine/fall-2026/14-surprising-but-true-facts.html&quot; class=&quot;themeLink&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix all of the following:
+  Element is in tab order and does not have accessible text
+
+Fix any of the following:
+  Element does not have text that is visible to screen readers
+  aria-label attribute does not exist or is empty
+  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+  Element has no title attribute</p>
+      <p><strong>Check details:</strong> Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element is in tab order and does not have accessible text</p>
+      <p><strong>LLM reasoning:</strong> The image link to “14 Surprising but True Facts” is in the tab order but has no accessible name. Screen-reader users cannot identify its destination before activating it; this is a significant navigation barrier.</p>
+      <p><strong>Suggested fix:</strong> Give this link an accessible name that identifies “14 Surprising but True Facts”, using meaningful link text or image alt text.</p>
+    </article>
+<article id="violation:3:1" class="finding">
+      <h3>2. Links must have discernible text</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Serious · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/link-name?application=webdriverjs">link-name</a> · <strong>WCAG tags:</strong> WCAG 2.0 A, WCAG 2.4.4, WCAG 4.1.2</p>
+      <p><strong>Element:</strong> <code>[&quot;.cmp.cmp-image.aem-GridColumn--md--4:nth-child(2) &gt; .sidePadding-6.imgPadding-6.image-wrap &gt; .themeLink&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/lsa-magazine/fall-2026/gentle-giants-the-mountain-gorillas-of-rwanda.html&quot; class=&quot;themeLink&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix all of the following:
+  Element is in tab order and does not have accessible text
+
+Fix any of the following:
+  Element does not have text that is visible to screen readers
+  aria-label attribute does not exist or is empty
+  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+  Element has no title attribute</p>
+      <p><strong>Check details:</strong> Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element is in tab order and does not have accessible text</p>
+      <p><strong>LLM reasoning:</strong> The image link to “Gentle Giants: The Mountain Gorillas of Rwanda” is in the tab order but has no accessible name. Screen-reader users cannot identify its destination before activating it; this is a significant navigation barrier.</p>
+      <p><strong>Suggested fix:</strong> Give this link an accessible name that identifies “Gentle Giants: The Mountain Gorillas of Rwanda”, using meaningful link text or image alt text.</p>
+    </article>
+<article id="violation:3:2" class="finding">
+      <h3>3. Links must have discernible text</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Serious · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/link-name?application=webdriverjs">link-name</a> · <strong>WCAG tags:</strong> WCAG 2.0 A, WCAG 2.4.4, WCAG 4.1.2</p>
+      <p><strong>Element:</strong> <code>[&quot;.cmp.cmp-image.aem-GridColumn--md--4:nth-child(3) &gt; .sidePadding-6.imgPadding-6.image-wrap &gt; .themeLink&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/lsa-magazine/fall-2026/the-history-of-human-thought-the-meaning-of-life-and-more-cake.html&quot; class=&quot;themeLink&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix all of the following:
+  Element is in tab order and does not have accessible text
+
+Fix any of the following:
+  Element does not have text that is visible to screen readers
+  aria-label attribute does not exist or is empty
+  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+  Element has no title attribute</p>
+      <p><strong>Check details:</strong> Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element is in tab order and does not have accessible text</p>
+      <p><strong>LLM reasoning:</strong> The image link to “The History of Human Thought, the Meaning of Life, and More Cake” is in the tab order but has no accessible name. Screen-reader users cannot identify its destination before activating it; this is a significant navigation barrier.</p>
+      <p><strong>Suggested fix:</strong> Give this link an accessible name that identifies “The History of Human Thought, the Meaning of Life, and More Cake”, using meaningful link text or image alt text.</p>
+    </article>
+<article id="violation:3:3" class="finding">
+      <h3>4. Links must have discernible text</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Serious · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/link-name?application=webdriverjs">link-name</a> · <strong>WCAG tags:</strong> WCAG 2.0 A, WCAG 2.4.4, WCAG 4.1.2</p>
+      <p><strong>Element:</strong> <code>[&quot;.cmp.cmp-image.aem-GridColumn--md--4:nth-child(4) &gt; .sidePadding-6.imgPadding-6.image-wrap &gt; .themeLink&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/lsa-magazine/fall-2026/starting-a-collection.html&quot; class=&quot;themeLink&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix all of the following:
+  Element is in tab order and does not have accessible text
+
+Fix any of the following:
+  Element does not have text that is visible to screen readers
+  aria-label attribute does not exist or is empty
+  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+  Element has no title attribute</p>
+      <p><strong>Check details:</strong> Element does not have text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element is in tab order and does not have accessible text</p>
+      <p><strong>LLM reasoning:</strong> The image link to “Starting a Collection” is in the tab order but has no accessible name. Screen-reader users cannot identify its destination before activating it; this is a significant navigation barrier.</p>
+      <p><strong>Suggested fix:</strong> Give this link an accessible name that identifies “Starting a Collection”, using meaningful link text or image alt text.</p>
+    </article>
+<article id="violation:2:0" class="finding">
+      <h3>5. Document should have one main landmark</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=webdriverjs">landmark-one-main</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;html&quot;]</code></p>
+      <pre><code>&lt;html lang=&quot;en&quot; class=&quot;tc-lsacyan2 aleoHead...&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix all of the following:
+  Document does not have a main landmark</p>
+      <p><strong>Check details:</strong> Document does not have a main landmark</p>
+      <p><strong>LLM reasoning:</strong> The homepage has no main landmark. Screen-reader users cannot jump directly to its primary content, and many content elements also fall outside landmarks; sequential access remains possible.</p>
+      <p><strong>Suggested fix:</strong> Wrap the primary page content in one &lt;main&gt; element, leaving repeated header and footer content outside it.</p>
+    </article>
+<article id="violation:5:0" class="finding">
+      <h3>6. Elements should not have tabindex greater than zero</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/tabindex?application=webdriverjs">tabindex</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.skipToContent&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;#content&quot; tabindex=&quot;1&quot; class=&quot;skipToContent&quot;&gt;Skip to Content&lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element has a tabindex greater than 0</p>
+      <p><strong>Check details:</strong> Element has a tabindex greater than 0</p>
+      <p><strong>LLM reasoning:</strong> The Skip to Content link has tabindex=&quot;1&quot;, which moves it ahead of the natural tab order. This can make keyboard focus order confusing, although the skip destination may still work; the LLM rating is lower than axe’s Serious rating for that reason.</p>
+      <p><strong>Suggested fix:</strong> Remove the positive tabindex; keep the skip link naturally focusable and verify its #content target.</p>
+    </article>
+<article id="violation:0:0" class="finding">
+      <h3>7. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.give-online-button&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;https://giving.umich.edu/um/make-a-gift#!schools-and-colleges_college-of-literature,-science,-and-the-arts&quot; class=&quot;give-online-button&quot;&gt;Give Online&lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element has insufficient color contrast of 3.94 (foreground color: #ffffff, background color: #1985d1, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1</p>
+      <p><strong>Check details:</strong> Element has insufficient color contrast of 3.94 (foreground color: #ffffff, background color: #1985d1, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1</p>
+      <p><strong>LLM reasoning:</strong> The Give Online link has measured white-on-blue contrast of 3.94:1, below the 4.5:1 minimum for its normal-size text. This reduces readability for low-vision users, but the link remains identifiable; the LLM rating is lower than axe’s Serious rating.</p>
+      <p><strong>Suggested fix:</strong> Darken the blue background or change the foreground color to achieve at least 4.5:1 in every link state.</p>
+    </article>
+<article id="violation:1:0" class="finding">
+      <h3>8. Elements must have their visible text as part of their accessible name</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=webdriverjs">label-content-name-mismatch</a> · <strong>WCAG tags:</strong> WCAG 2.1 A, WCAG 2.5.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(2) &gt; .copy.col-xs-12 &gt; .text &gt; .readMoreLink.text&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/all-news/search-news/winter-commencement-speaker-and-new-lsa-grad-shares-hard-won-suc.html&quot; class=&quot;readMoreLink text&quot; aria-label=&quot;Read Full Story for Winter Commencement Speaker and New LSA Grad Shares Hard-Won Successes&quot;&gt;Read More&lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Text inside the element is not included in the accessible name</p>
+      <p><strong>Check details:</strong> Text inside the element is not included in the accessible name</p>
+      <p><strong>LLM reasoning:</strong> The visible “Read More” link for the Winter Commencement story has an aria-label that omits “Read More”. Speech users may be unable to activate it by its visible label. The adjacent titled story link offers another route, so this is a moderate barrier despite axe’s Serious rating.</p>
+      <p><strong>Suggested fix:</strong> Include “Read More” in the accessible name, followed by the story title, or use a descriptive visible link label.</p>
+    </article>
+<article id="violation:1:1" class="finding">
+      <h3>9. Elements must have their visible text as part of their accessible name</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=webdriverjs">label-content-name-mismatch</a> · <strong>WCAG tags:</strong> WCAG 2.1 A, WCAG 2.5.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(3) &gt; .copy.col-xs-12 &gt; .text &gt; .readMoreLink.text&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/all-news/search-news/holiday-message-from-dean-ceballo.html&quot; class=&quot;readMoreLink text&quot; aria-label=&quot;Read Full Story for Holiday Message from Dean Ceballo&quot;&gt;Read More&lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Text inside the element is not included in the accessible name</p>
+      <p><strong>Check details:</strong> Text inside the element is not included in the accessible name</p>
+      <p><strong>LLM reasoning:</strong> The visible “Read More” link for the Dean Ceballo holiday story has an aria-label that omits “Read More”. Speech users may be unable to activate it by its visible label. The adjacent titled story link offers another route, so this is a moderate barrier despite axe’s Serious rating.</p>
+      <p><strong>Suggested fix:</strong> Include “Read More” in the accessible name, followed by the story title, or use a descriptive visible link label.</p>
+    </article>
+<article id="needs-review:0:1" class="finding">
+      <h3>10. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Serious · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.tc-ummaize &gt; .theme-bg &gt; .textSide-6.theme-hover-effect.lsa-button-click&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;https://lsa.umich.edu/lsa/prospective-students/undergraduate/admissions.html?utm_source=LSA&amp;amp;utm_medium=website&amp;amp;utm_content=homepage-hero&quot; class=&quot;btn center  lsa-button-click textSide-6 textTopBottomPadding-12 theme-hover-effect&quot;&gt;
+          Read More
+      &lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the admissions call to action needs manual review because overlapping content prevents axe from resolving the background color. This admissions action is prominent, so unreadable text could substantially hinder a primary task. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the admissions call to action in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:0" class="finding">
+      <h3>11. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.text-wrap.sidePadding-none.imagePadding &gt; div &gt; h2 &gt; b&quot;]</code></p>
+      <pre><code>&lt;b&gt;Get Ready to Go Blue!&lt;/b&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s contrast could not be determined because it uses complex text shadows</p>
+      <p><strong>Check details:</strong> Element&#39;s contrast could not be determined because it uses complex text shadows</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the hero headline needs manual review because complex text shadows prevent a reliable automated measurement. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually measure the hero headline without relying on the text shadow to supply contrast; adjust foreground/background colors if needed.</p>
+    </article>
+<article id="needs-review:0:2" class="finding">
+      <h3>12. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(2) &gt; .copy.col-xs-12 &gt; h3 &gt; .articleTitle.themeLink.themeText&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/all-news/search-news/winter-commencement-speaker-and-new-lsa-grad-shares-hard-won-suc.html&quot; class=&quot;articleTitle themeLink themeText&quot;&gt;Winter Commencement Speaker and New LSA Grad Shares Hard-Won Successes&lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the first featured-news title needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the first featured-news title in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:3" class="finding">
+      <h3>13. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(2) &gt; .copy.col-xs-12 &gt; p&quot;]</code></p>
+      <pre><code>&lt;p style=&quot;&quot;&gt;Alaina Mitchell decided to go to college in her early 30s, then was met with a series of challenges—some wonderful, some scary, and all life-changing.&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the first featured-news description needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the first featured-news description in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:4" class="finding">
+      <h3>14. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(2) &gt; .copy.col-xs-12 &gt; .text &gt; .readMoreLink.text&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/all-news/search-news/winter-commencement-speaker-and-new-lsa-grad-shares-hard-won-suc.html&quot; class=&quot;readMoreLink text&quot; aria-label=&quot;Read Full Story for Winter Commencement Speaker and New LSA Grad Shares Hard-Won Successes&quot;&gt;Read More&lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the first featured-news Read More link needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the first featured-news Read More link in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:5" class="finding">
+      <h3>15. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(3) &gt; .copy.col-xs-12 &gt; h3 &gt; .articleTitle.themeLink.themeText&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/all-news/search-news/holiday-message-from-dean-ceballo.html&quot; class=&quot;articleTitle themeLink themeText&quot;&gt;Holiday Message from Dean Ceballo&lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the second featured-news title needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the second featured-news title in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:6" class="finding">
+      <h3>16. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(3) &gt; .copy.col-xs-12 &gt; p&quot;]</code></p>
+      <pre><code>&lt;p style=&quot;&quot;&gt;In a video message to the LSA community, Dean Rosario Ceballo is joined by her dog, Moxie, to send warmest wishes for a holiday season filled with peace, joy, and gratitude.
+&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the second featured-news description needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the second featured-news description in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:7" class="finding">
+      <h3>17. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(3) &gt; .copy.col-xs-12 &gt; .text &gt; .readMoreLink.text&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/all-news/search-news/holiday-message-from-dean-ceballo.html&quot; class=&quot;readMoreLink text&quot; aria-label=&quot;Read Full Story for Holiday Message from Dean Ceballo&quot;&gt;Read More&lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the second featured-news Read More link needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the second featured-news Read More link in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:8" class="finding">
+      <h3>18. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.description&quot;]</code></p>
+      <pre><code>&lt;p class=&quot;description&quot;&gt;
+				LSA is the place for foundational knowledge where creative thinkers engage with a complex, diverse, and changing world. We need your support to fuel our innovative environment, invest in the brightest people, and advance tomorrow’s breakthroughs.
+			&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the support message needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually test the support message against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.</p>
+    </article>
+<article id="needs-review:0:9" class="finding">
+      <h3>19. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.learn-more-button&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/support-lsa.html&quot; class=&quot;learn-more-button&quot;&gt;Learn More&lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the support Learn More link needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually test the support Learn More link against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.</p>
+    </article>
+<article id="needs-review:0:10" class="finding">
+      <h3>20. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--md--9 &gt; .text-wrap &gt; div &gt; p&quot;]</code></p>
+      <pre><code>&lt;p&gt;&lt;i&gt;for the foundational knowledge and experience&lt;/i&gt; to ignite purposeful change&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the Look to Michigan introductory text needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually test the Look to Michigan introductory text against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.</p>
+    </article>
+<article id="needs-review:0:11" class="finding">
+      <h3>21. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;p &gt; i&quot;]</code></p>
+      <pre><code>&lt;i&gt;for the foundational knowledge and experience&lt;/i&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the italic Look to Michigan phrase needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually test the italic Look to Michigan phrase against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.</p>
+    </article>
+<article id="needs-review:0:12" class="finding">
+      <h3>22. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--md--12.aem-GridColumn--default--6.parbase &gt; .text-wrap &gt; div &gt; p&quot;]</code></p>
+      <pre><code>&lt;p&gt;Look to Michigan.&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the Look to Michigan heading needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually test the Look to Michigan heading against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.</p>
+    </article>
+<article id="needs-review:0:13" class="finding">
+      <h3>23. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa-accssibility-text-color-light-override &gt; div &gt; p&quot;]</code></p>
+      <pre><code>&lt;p&gt;LSA is the place where creative thinkers engage with a complex, diverse, and changing world. See how your support can make an impact on what’s next, for a better tomorrow.&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a background image</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the Look to Michigan support message needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually test the Look to Michigan support message against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.</p>
+    </article>
+<article id="needs-review:0:14" class="finding">
+      <h3>24. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.textSide-12&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;https://lsa.umich.edu/lsa/look-to-michigan/&quot; class=&quot;btn center  lsa-button-click textSide-12 textTopBottomPadding-12 theme-hover-effect&quot;&gt;
+          Learn More
+      &lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the Look to Michigan Learn More link needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the Look to Michigan Learn More link in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:15" class="finding">
+      <h3>25. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.flat.button-wrap.sidePadding-none &gt; .theme-bg &gt; .textSide-6.theme-hover-effect.lsa-button-click&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/prospective-students/undergraduate/student-life.html&quot; class=&quot;btn center  lsa-button-click textSide-6 textTopBottomPadding-12 theme-hover-effect&quot;&gt;
+          Experience Student Life
+      &lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the student-life call to action needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the student-life call to action in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:16" class="finding">
+      <h3>26. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--md--3.aem-GridColumn--default--2.button &gt; .flat.button-wrap.tc-lsacyan2 &gt; .theme-bg &gt; .textSide-6.theme-hover-effect.lsa-button-click&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/lsa-magazine/fall-2026.html&quot; class=&quot;btn center  lsa-button-click textSide-6 textTopBottomPadding-12 theme-hover-effect&quot;&gt;
+          Read Full Magazine
+      &lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the magazine call to action needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the magazine call to action in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="needs-review:0:17" class="finding">
+      <h3>27. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(1) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-overlay.inline &gt; .bottom &gt; .tile-title[aria-hidden=\&quot;true\&quot;]&quot;]</code></p>
+      <pre><code>&lt;p class=&quot;tile-title&quot; aria-hidden=&quot;true&quot;&gt;Learn to Play, Play to Learn&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the first magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually measure the first magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.</p>
+    </article>
+<article id="needs-review:0:18" class="finding">
+      <h3>28. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(2) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-overlay.inline &gt; .bottom &gt; .tile-title[aria-hidden=\&quot;true\&quot;]&quot;]</code></p>
+      <pre><code>&lt;p class=&quot;tile-title&quot; aria-hidden=&quot;true&quot;&gt;Be Real: The Art of Being Authentic Online&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the second magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually measure the second magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.</p>
+    </article>
+<article id="needs-review:0:19" class="finding">
+      <h3>29. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(3) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-overlay.inline &gt; .bottom &gt; .tile-title[aria-hidden=\&quot;true\&quot;]&quot;]</code></p>
+      <pre><code>&lt;p class=&quot;tile-title&quot; aria-hidden=&quot;true&quot;&gt;5 Questions …&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the third magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually measure the third magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.</p>
+    </article>
+<article id="needs-review:0:20" class="finding">
+      <h3>30. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(4) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-overlay.inline &gt; .bottom &gt; .tile-title[aria-hidden=\&quot;true\&quot;]&quot;]</code></p>
+      <pre><code>&lt;p class=&quot;tile-title&quot; aria-hidden=&quot;true&quot;&gt;The Classical Jurisprudent&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the fourth magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually measure the fourth magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.</p>
+    </article>
+<article id="needs-review:0:21" class="finding">
+      <h3>31. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(5) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-overlay.inline &gt; .bottom &gt; .tile-title[aria-hidden=\&quot;true\&quot;]&quot;]</code></p>
+      <pre><code>&lt;p class=&quot;tile-title&quot; aria-hidden=&quot;true&quot;&gt;The Restoration of a Resting Place&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the fifth magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually measure the fifth magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.</p>
+    </article>
+<article id="needs-review:0:22" class="finding">
+      <h3>32. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(6) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-overlay.inline &gt; .bottom &gt; .tile-title[aria-hidden=\&quot;true\&quot;]&quot;]</code></p>
+      <pre><code>&lt;p class=&quot;tile-title&quot; aria-hidden=&quot;true&quot;&gt;Dean’s Note: Setting the Foundation&lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined due to a pseudo element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the sixth magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Manually measure the sixth magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.</p>
+    </article>
+<article id="needs-review:0:23" class="finding">
+      <h3>33. Elements must meet minimum color contrast ratio thresholds</h3>
+      <p><strong>Status:</strong> Needs manual review · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> serious</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs">color-contrast</a> · <strong>WCAG tags:</strong> WCAG 2.0 AA, WCAG 1.4.3</p>
+      <p><strong>Element:</strong> <code>[&quot;.classic &gt; .theme-bg &gt; .textSide-6.lsa-button-click[href$=\&quot;all-news.html\&quot;]&quot;]</code></p>
+      <pre><code>&lt;a href=&quot;/lsa/news-events/all-news.html&quot; class=&quot;btn center  lsa-button-click textSide-6 textTopBottomPadding-12 &quot;&gt;
+          All News
+      &lt;/a&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>Check details:</strong> Element&#39;s background color could not be determined because it is overlapped by another element</p>
+      <p><strong>LLM reasoning:</strong> Contrast for the All News call to action needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.</p>
+      <p><strong>Suggested fix:</strong> Inspect the All News call to action in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.</p>
+    </article>
+<article id="violation:4:0" class="finding">
+      <h3>34. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.header-logo&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;header-logo col-sm-7 col-xs-12&quot;&gt;&lt;a href=&quot;/&quot;&gt;&lt;img src=&quot;/content/dam/michigan-lsa/admin/logos/en-logo.png&quot; alt=&quot;U-M College of LSA &quot; title=&quot;U-M College of LSA &quot;&gt;&lt;/a&gt;&lt;/div&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The site logo is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:1" class="finding">
+      <h3>35. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;h1&quot;]</code></p>
+      <pre><code>&lt;h1 class=&quot;hidden-h1&quot;&gt;College of LSA&lt;/h1&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The page heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:2" class="finding">
+      <h3>36. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--md--6.aem-GridColumn--default--hide.aem-GridColumn--md--hide &gt; .image-wrap.cq-dd-image.sidePadding-none &gt; figure &gt; .image &gt; .shine[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;Students in Michigan shirts sit on the steps inside the LSA building.&quot; src=&quot;/content/michigan-lsa/en/jcr:content/gridpar/lsa_gridwrapper_1456_1440974871/responsivegrid/image.transform/none/image.png&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The hero image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:3" class="finding">
+      <h3>37. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--default--3.aem-GridColumn--default--hide.aem-GridColumn--md--hide&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;button aem-GridColumn--default--hide aem-GridColumn aem-GridColumn--md--hide aem-GridColumn--md--4 aem-GridColumn--offset--md--0 aem-GridColumn--default--3 aem-GridColumn--offset--default--0&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The hero call to action is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:4" class="finding">
+      <h3>38. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa-news-wrap &gt; div:nth-child(1) &gt; h2&quot;]</code></p>
+      <pre><code>&lt;h2&gt;Featured News&lt;/h2&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Featured News heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:5" class="finding">
+      <h3>39. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(2) &gt; .image.col-xs-12 &gt; .lead-image &gt; div[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;A woman in a blue sweatshirt that says &amp;quot;Michigan&amp;quot; in maize letters sits outside with a laptop computer.&quot; src=&quot;/content/michigan-lsa/en/news-events/all-news/search-news/winter-commencement-speaker-and-new-lsa-grad-shares-hard-won-suc/jcr:content/image.transform/reg/image.jpg&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The first featured-news image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:6" class="finding">
+      <h3>40. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(2) &gt; .copy.col-xs-12&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;copy col-xs-12&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The first featured-news copy is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:7" class="finding">
+      <h3>41. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(3) &gt; .image.col-xs-12 &gt; .lead-image &gt; div[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;Dean Ceballo and Moxie her dog. &quot; src=&quot;/content/michigan-lsa/en/news-events/all-news/search-news/holiday-message-from-dean-ceballo/jcr:content/featuredImage.transform/reg/image.jpg&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The second featured-news image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:8" class="finding">
+      <h3>42. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.story.col-sm-6.col-xs-12:nth-child(3) &gt; .copy.col-xs-12&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;copy col-xs-12&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The second featured-news copy is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:9" class="finding">
+      <h3>43. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.mobileButtonContainer&quot;]</code></p>
+      <pre><code>&lt;p class=&quot;hidden-sm hidden-md hidden-lg mobileButtonContainer&quot;&gt;
+        &lt;a href=&quot;/lsa/news-events/all-news.html&quot; class=&quot;theme-button&quot;&gt;All News&lt;/a&gt;
+    &lt;/p&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The mobile All News link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:10" class="finding">
+      <h3>44. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.support_cta&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;support_cta aem-GridColumn--default--none aem-GridColumn aem-GridColumn--md--4 aem-GridColumn--offset--default--0 aem-GridColumn--default--4&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The support section is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:11" class="finding">
+      <h3>45. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-Grid--xs--12.aem-Grid--12.aem-Grid--default--12 &gt; .responsivegrid.aem-GridColumn--md--4.aem-GridColumn--default--4 &gt; .aem-Grid--4.aem-Grid--default--4.aem-Grid--md--4 &gt; .title.aem-GridColumn--md--4.aem-GridColumn--default--4&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;title aem-GridColumn aem-GridColumn--md--4 aem-GridColumn--default--4&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Get Connected heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:12" class="finding">
+      <h3>46. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.themeText:nth-child(1) &gt; .hiddentext&quot;]</code></p>
+      <pre><code>&lt;span class=&quot;hiddentext&quot;&gt;LSA Instagram&lt;/span&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Instagram social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:13" class="finding">
+      <h3>47. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.themeText:nth-child(2) &gt; .hiddentext&quot;]</code></p>
+      <pre><code>&lt;span class=&quot;hiddentext&quot;&gt;LSA Facebook&lt;/span&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Facebook social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:14" class="finding">
+      <h3>48. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.themeText:nth-child(3) &gt; .hiddentext&quot;]</code></p>
+      <pre><code>&lt;span class=&quot;hiddentext&quot;&gt;LSA Linked In&lt;/span&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The LinkedIn social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:15" class="finding">
+      <h3>49. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;a[href$=\&quot;UMichLSA\&quot;]:nth-child(4) &gt; .hiddentext&quot;]</code></p>
+      <pre><code>&lt;span class=&quot;hiddentext&quot;&gt;LSA Twitter&lt;/span&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Twitter social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:16" class="finding">
+      <h3>50. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.themeText:nth-child(5) &gt; .hiddentext&quot;]</code></p>
+      <pre><code>&lt;span class=&quot;hiddentext&quot;&gt;LSA You Tube&lt;/span&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The YouTube social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:17" class="finding">
+      <h3>51. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--md--12.aem-GridColumn--default--6.responsivegrid&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--md--0 aem-GridColumn--default--6 aem-GridColumn--offset--default--0 aem-GridColumn--md--none aem-GridColumn--md--12&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The brand section is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:18" class="finding">
+      <h3>52. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--offset--default--1.aem-GridColumn--default--5.aem-GridColumn--md--5&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--md--0 aem-GridColumn--default--5 aem-GridColumn--md--5 aem-GridColumn--offset--default--1 aem-GridColumn--md--none&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The student-experience section is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:19" class="finding">
+      <h3>53. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-Grid--5.aem-Grid--default--5.aem-Grid--md--5 &gt; .aem-GridColumn--default--hide.aem-GridColumn--md--hide.cmp &gt; .image-wrap.cq-dd-image.sidePadding-none &gt; figure &gt; .image &gt; .shine[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;A collage of image. Students sitting in the grass outside, two students indoors, smiling, and walking together.&quot; src=&quot;/content/michigan-lsa/en/jcr:content/gridpar/lsa_gridwrapper_5488/responsivegrid/responsivegrid_1586324136/image_copy_copy.transform/none/image.png&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The student-experience image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:20" class="finding">
+      <h3>54. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--default--5.aem-GridColumn--md--5.title&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;title aem-GridColumn--default--none aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--offset--md--0 aem-GridColumn--default--5 aem-GridColumn--md--5 aem-GridColumn--offset--default--0 aem-GridColumn--xs--12 aem-GridColumn--md--none&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Student Experience heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:21" class="finding">
+      <h3>55. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-Grid--xs--12.aem-Grid--12.aem-Grid--default--12 &gt; .aem-GridColumn--default--5.aem-GridColumn--md--5.responsivegrid &gt; .aem-Grid--5.aem-Grid--default--5.aem-Grid--md--5 &gt; .parbase.aem-GridColumn--default--5.aem-GridColumn--md--5&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;text parbase aem-GridColumn--default--none aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--offset--md--0 aem-GridColumn--default--5 aem-GridColumn--md--5 aem-GridColumn--offset--default--0 aem-GridColumn--xs--12 aem-GridColumn--md--none&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The student-experience copy is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:22" class="finding">
+      <h3>56. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-Grid--xs--12.aem-Grid--12.aem-Grid--default--12 &gt; .aem-GridColumn--default--5.aem-GridColumn--md--5.responsivegrid &gt; .aem-Grid--5.aem-Grid--default--5.aem-Grid--md--5 &gt; .aem-GridColumn--md--2.aem-GridColumn--default--2.button&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;button aem-GridColumn--default--none aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--offset--md--0 aem-GridColumn--offset--default--0 aem-GridColumn--xs--12 aem-GridColumn--md--none aem-GridColumn--default--2 aem-GridColumn--md--2&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The student-life link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:23" class="finding">
+      <h3>57. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.title.aem-GridColumn--xs--12.aem-GridColumn--xs--none:nth-child(1)&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;title aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--md--4 aem-GridColumn--offset--md--0 aem-GridColumn--xs--12 aem-GridColumn--default--4 aem-GridColumn--md--none&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The LSA Magazine heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:24" class="finding">
+      <h3>58. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.parbase.text.aem-GridColumn--md--4:nth-child(2)&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;text parbase aem-GridColumn aem-GridColumn--md--4 aem-GridColumn--default--4&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine description is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:25" class="finding">
+      <h3>59. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.imgPadding-24 &gt; figure &gt; .image &gt; .shine[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;A plasticine relief ...&quot; src=&quot;/content/michigan-ls...&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine cover image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:26" class="finding">
+      <h3>60. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.title.aem-GridColumn--xs--12.aem-GridColumn--xs--none:nth-child(4)&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;title aem-GridColumn--offset--xs--0 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--md--4 aem-GridColumn--offset--md--0 aem-GridColumn--xs--12 aem-GridColumn--default--4 aem-GridColumn--md--none&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Foundations heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:27" class="finding">
+      <h3>61. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.parbase.text.aem-GridColumn--md--4:nth-child(5)&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;text parbase aem-GridColumn aem-GridColumn--md--4 aem-GridColumn--default--4&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Foundations description is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:28" class="finding">
+      <h3>62. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--md--3.aem-GridColumn--default--2.button&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;button aem-GridColumn--default--none aem-GridColumn aem-GridColumn--md--3 aem-GridColumn--offset--md--0 aem-GridColumn--offset--default--0 aem-GridColumn--md--none aem-GridColumn--default--2&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Read Full Magazine link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:29" class="finding">
+      <h3>63. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.cmp.cmp-image.aem-GridColumn--md--4:nth-child(1) &gt; .sidePadding-6.imgPadding-6.image-wrap &gt; .themeLink &gt; figure &gt; .hoverShine &gt; .shine[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;Text that reads, &quot;14...&quot; src=&quot;/content/michigan-ls...&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The 14 Surprising but True Facts magazine image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:30" class="finding">
+      <h3>64. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.cmp.cmp-image.aem-GridColumn--md--4:nth-child(2) &gt; .sidePadding-6.imgPadding-6.image-wrap &gt; .themeLink &gt; figure &gt; .hoverShine &gt; .shine[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;Text that reads, &quot;Ge...&quot; src=&quot;/content/michigan-ls...&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Gentle Giants: The Mountain Gorillas of Rwanda magazine image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:31" class="finding">
+      <h3>65. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.cmp.cmp-image.aem-GridColumn--md--4:nth-child(3) &gt; .sidePadding-6.imgPadding-6.image-wrap &gt; .themeLink &gt; figure &gt; .hoverShine &gt; .shine[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;Text that reads, &quot;Th...&quot; src=&quot;/content/michigan-ls...&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The The History of Human Thought, the Meaning of Life, and More Cake magazine image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:32" class="finding">
+      <h3>66. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.cmp.cmp-image.aem-GridColumn--md--4:nth-child(4) &gt; .sidePadding-6.imgPadding-6.image-wrap &gt; .themeLink &gt; figure &gt; .hoverShine &gt; .shine[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;Text that reads, &quot;Starting a Collection&quot; over blue-gloved hands hold a coast horned lizard.&quot; src=&quot;/content/michigan-lsa/en/jcr:content/gridpar/lsa_gridwrapper_1286_496328022/responsivegrid/responsivegrid_copy/responsivegrid_651179799/image_copy_166194805.transform/none/image.png&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The Starting a Collection magazine image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:33" class="finding">
+      <h3>67. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--md--8.aem-GridColumn--default--8.title&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;title aem-GridColumn--default--none aem-GridColumn--offset--xs--0 aem-GridColumn--md--8 aem-GridColumn aem-GridColumn--xs--none aem-GridColumn--default--8 aem-GridColumn--offset--md--0 aem-GridColumn--offset--default--0 aem-GridColumn--xs--12 aem-GridColumn--md--none&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The More from LSA Magazine heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:34" class="finding">
+      <h3>68. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(1) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; div[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;Two LSA professors have created a research-backed card game and workbook that’s getting people talking across differences.&quot; src=&quot;/content/michigan-lsa/en/news-events/lsa-magazine/fall-2026/more-stories/learn-to-play-play-to-learn/jcr:content/featuredImage.transform/reg_square/image.jpg&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 1 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:35" class="finding">
+      <h3>69. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(1) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-rollover.inline&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;tile-rollover inline&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 1 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:36" class="finding">
+      <h3>70. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(2) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; div[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;Communications Profe...&quot; src=&quot;/content/michigan-ls...&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 2 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:37" class="finding">
+      <h3>71. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(2) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-rollover.inline&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;tile-rollover inline&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 2 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:38" class="finding">
+      <h3>72. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(3) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; div[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;… with Prof. Marin C...&quot; src=&quot;/content/michigan-ls...&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 3 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:39" class="finding">
+      <h3>73. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(3) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-rollover.inline&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;tile-rollover inline&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 3 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:40" class="finding">
+      <h3>74. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(4) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; div[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;The legal profession...&quot; src=&quot;/content/michigan-ls...&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 4 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:41" class="finding">
+      <h3>75. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(4) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-rollover.inline&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;tile-rollover inline&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 4 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:42" class="finding">
+      <h3>76. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(5) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; div[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;U-M anthropologist a...&quot; src=&quot;/content/michigan-ls...&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 5 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:43" class="finding">
+      <h3>77. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(5) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-rollover.inline&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;tile-rollover inline&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 5 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:44" class="finding">
+      <h3>78. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(6) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; div[data-picture=\&quot;\&quot;] &gt; img&quot;]</code></p>
+      <pre><code>&lt;img alt=&quot;We are strengthening the support structures that help every student thrive.&quot; src=&quot;/content/michigan-lsa/en/news-events/lsa-magazine/fall-2026/more-stories/deans-note-setting-the-foundation/jcr:content/featuredImage.transform/reg_square/image.jpg&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 6 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:45" class="finding">
+      <h3>79. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.lsa_tile.aem-GridColumn--xs--6.aem-GridColumn--xs--none:nth-child(6) &gt; .lsa-tile-wrap.imgPadding-12.tc-lsacyan2 &gt; .lsa-tile.theme-bg &gt; div &gt; .tile-item.with-image &gt; .tile-rollover.inline&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;tile-rollover inline&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The magazine story 6 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:46" class="finding">
+      <h3>80. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.aem-GridColumn--offset--xs--2&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;button aem-GridColumn--default--hide aem-GridColumn--offset--xs--2 aem-GridColumn aem-GridColumn--offset--md--2 aem-GridColumn--md--hide aem-GridColumn--xs--none aem-GridColumn--offset--default--2 aem-GridColumn--xs--8 aem-GridColumn--default--2 aem-GridColumn--md--2&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The All News link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article>
+<article id="violation:4:47" class="finding">
+      <h3>81. All page content should be contained by landmarks</h3>
+      <p><strong>Status:</strong> Violation · <strong>LLM severity:</strong> Moderate · <strong>Axe impact:</strong> moderate</p>
+      <p><strong>Rule:</strong> <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs">region</a> · <strong>WCAG tags:</strong> No WCAG tag (axe best practice or other rule)</p>
+      <p><strong>Element:</strong> <code>[&quot;.footer-wrap&quot;]</code></p>
+      <pre><code>&lt;div class=&quot;footer-wrap&quot;&gt;</code></pre>
+      <p><strong>Axe guidance:</strong> Fix any of the following:
+  Some page content is not contained by landmarks</p>
+      <p><strong>Check details:</strong> Some page content is not contained by landmarks</p>
+      <p><strong>LLM reasoning:</strong> The footer is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.</p>
+      <p><strong>Suggested fix:</strong> Place the page content inside the new &lt;main&gt; landmark; keep repeated site header and footer inside appropriate &lt;header&gt; and &lt;footer&gt; landmarks, then rerun axe.</p>
+    </article></section>
+</main></body></html>

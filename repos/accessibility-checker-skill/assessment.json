@@ -1,0 +1,653 @@
+{
+  "summary": "The LSA homepage scan found six axe violation rules affecting 57 elements and 24 contrast items needing manual review. The clearest task barriers are four magazine links with no accessible name. A missing main landmark accounts for many repeated region findings. One Give Online contrast failure was measured; other contrast concerns are unconfirmed. Priorities reflect likely impact on navigation and key homepage actions, not a WCAG conformance determination.",
+  "items": [
+    {
+      "id": "violation:0:0",
+      "severity": "Moderate",
+      "reason": "The Give Online link has measured white-on-blue contrast of 3.94:1, below the 4.5:1 minimum for its normal-size text. This reduces readability for low-vision users, but the link remains identifiable; the LLM rating is lower than axe’s Serious rating.",
+      "fix": "Darken the blue background or change the foreground color to achieve at least 4.5:1 in every link state.",
+      "rank": 7,
+      "shortReason": "Measured 3.94:1 contrast fails 4.5:1; the link remains identifiable, so Moderate rather than axe Serious."
+    },
+    {
+      "id": "violation:1:0",
+      "severity": "Moderate",
+      "reason": "The visible “Read More” link for the Winter Commencement story has an aria-label that omits “Read More”. Speech users may be unable to activate it by its visible label. The adjacent titled story link offers another route, so this is a moderate barrier despite axe’s Serious rating.",
+      "fix": "Include “Read More” in the accessible name, followed by the story title, or use a descriptive visible link label.",
+      "rank": 8,
+      "shortReason": "“Read More” is missing from the accessible name; a titled story link provides another route, so Moderate rather than axe Serious."
+    },
+    {
+      "id": "violation:1:1",
+      "severity": "Moderate",
+      "reason": "The visible “Read More” link for the Dean Ceballo holiday story has an aria-label that omits “Read More”. Speech users may be unable to activate it by its visible label. The adjacent titled story link offers another route, so this is a moderate barrier despite axe’s Serious rating.",
+      "fix": "Include “Read More” in the accessible name, followed by the story title, or use a descriptive visible link label.",
+      "rank": 9,
+      "shortReason": "“Read More” is missing from the accessible name; a titled story link provides another route, so Moderate rather than axe Serious."
+    },
+    {
+      "id": "violation:2:0",
+      "severity": "Moderate",
+      "reason": "The homepage has no main landmark. Screen-reader users cannot jump directly to its primary content, and many content elements also fall outside landmarks; sequential access remains possible.",
+      "fix": "Wrap the primary page content in one <main> element, leaving repeated header and footer content outside it.",
+      "rank": 5,
+      "shortReason": "Missing main landmark hinders direct navigation to primary content."
+    },
+    {
+      "id": "violation:3:0",
+      "severity": "Serious",
+      "reason": "The image link to “14 Surprising but True Facts” is in the tab order but has no accessible name. Screen-reader users cannot identify its destination before activating it; this is a significant navigation barrier.",
+      "fix": "Give this link an accessible name that identifies “14 Surprising but True Facts”, using meaningful link text or image alt text.",
+      "rank": 1,
+      "shortReason": "Unnamed link to “14 Surprising but True Facts” blocks destination identification for screen-reader users."
+    },
+    {
+      "id": "violation:3:1",
+      "severity": "Serious",
+      "reason": "The image link to “Gentle Giants: The Mountain Gorillas of Rwanda” is in the tab order but has no accessible name. Screen-reader users cannot identify its destination before activating it; this is a significant navigation barrier.",
+      "fix": "Give this link an accessible name that identifies “Gentle Giants: The Mountain Gorillas of Rwanda”, using meaningful link text or image alt text.",
+      "rank": 2,
+      "shortReason": "Unnamed link to “Gentle Giants: The Mountain Gorillas of Rwanda” blocks destination identification for screen-reader users."
+    },
+    {
+      "id": "violation:3:2",
+      "severity": "Serious",
+      "reason": "The image link to “The History of Human Thought, the Meaning of Life, and More Cake” is in the tab order but has no accessible name. Screen-reader users cannot identify its destination before activating it; this is a significant navigation barrier.",
+      "fix": "Give this link an accessible name that identifies “The History of Human Thought, the Meaning of Life, and More Cake”, using meaningful link text or image alt text.",
+      "rank": 3,
+      "shortReason": "Unnamed link to “The History of Human Thought, the Meaning of Life, and More Cake” blocks destination identification for screen-reader users."
+    },
+    {
+      "id": "violation:3:3",
+      "severity": "Serious",
+      "reason": "The image link to “Starting a Collection” is in the tab order but has no accessible name. Screen-reader users cannot identify its destination before activating it; this is a significant navigation barrier.",
+      "fix": "Give this link an accessible name that identifies “Starting a Collection”, using meaningful link text or image alt text.",
+      "rank": 4,
+      "shortReason": "Unnamed link to “Starting a Collection” blocks destination identification for screen-reader users."
+    },
+    {
+      "id": "violation:4:0",
+      "severity": "Moderate",
+      "reason": "The site logo is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 34,
+      "shortReason": "Site logo lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:1",
+      "severity": "Moderate",
+      "reason": "The page heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 35,
+      "shortReason": "Page heading lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:2",
+      "severity": "Moderate",
+      "reason": "The hero image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 36,
+      "shortReason": "Hero image lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:3",
+      "severity": "Moderate",
+      "reason": "The hero call to action is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 37,
+      "shortReason": "Hero call to action lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:4",
+      "severity": "Moderate",
+      "reason": "The Featured News heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 38,
+      "shortReason": "Featured news heading lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:5",
+      "severity": "Moderate",
+      "reason": "The first featured-news image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 39,
+      "shortReason": "First featured-news image lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:6",
+      "severity": "Moderate",
+      "reason": "The first featured-news copy is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 40,
+      "shortReason": "First featured-news copy lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:7",
+      "severity": "Moderate",
+      "reason": "The second featured-news image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 41,
+      "shortReason": "Second featured-news image lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:8",
+      "severity": "Moderate",
+      "reason": "The second featured-news copy is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 42,
+      "shortReason": "Second featured-news copy lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:9",
+      "severity": "Moderate",
+      "reason": "The mobile All News link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 43,
+      "shortReason": "Mobile all news link lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:10",
+      "severity": "Moderate",
+      "reason": "The support section is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 44,
+      "shortReason": "Support section lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:11",
+      "severity": "Moderate",
+      "reason": "The Get Connected heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 45,
+      "shortReason": "Get connected heading lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:12",
+      "severity": "Moderate",
+      "reason": "The Instagram social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 46,
+      "shortReason": "Instagram social link lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:13",
+      "severity": "Moderate",
+      "reason": "The Facebook social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 47,
+      "shortReason": "Facebook social link lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:14",
+      "severity": "Moderate",
+      "reason": "The LinkedIn social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 48,
+      "shortReason": "Linkedin social link lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:15",
+      "severity": "Moderate",
+      "reason": "The Twitter social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 49,
+      "shortReason": "Twitter social link lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:16",
+      "severity": "Moderate",
+      "reason": "The YouTube social link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 50,
+      "shortReason": "Youtube social link lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:17",
+      "severity": "Moderate",
+      "reason": "The brand section is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 51,
+      "shortReason": "Brand section lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:18",
+      "severity": "Moderate",
+      "reason": "The student-experience section is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 52,
+      "shortReason": "Student-experience section lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:19",
+      "severity": "Moderate",
+      "reason": "The student-experience image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 53,
+      "shortReason": "Student-experience image lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:20",
+      "severity": "Moderate",
+      "reason": "The Student Experience heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 54,
+      "shortReason": "Student experience heading lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:21",
+      "severity": "Moderate",
+      "reason": "The student-experience copy is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 55,
+      "shortReason": "Student-experience copy lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:22",
+      "severity": "Moderate",
+      "reason": "The student-life link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 56,
+      "shortReason": "Student-life link lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:23",
+      "severity": "Moderate",
+      "reason": "The LSA Magazine heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 57,
+      "shortReason": "Lsa magazine heading lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:24",
+      "severity": "Moderate",
+      "reason": "The magazine description is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 58,
+      "shortReason": "Magazine description lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:25",
+      "severity": "Moderate",
+      "reason": "The magazine cover image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 59,
+      "shortReason": "Magazine cover image lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:26",
+      "severity": "Moderate",
+      "reason": "The Foundations heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 60,
+      "shortReason": "Foundations heading lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:27",
+      "severity": "Moderate",
+      "reason": "The Foundations description is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 61,
+      "shortReason": "Foundations description lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:28",
+      "severity": "Moderate",
+      "reason": "The Read Full Magazine link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 62,
+      "shortReason": "Read full magazine link lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:29",
+      "severity": "Moderate",
+      "reason": "The 14 Surprising but True Facts magazine image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 63,
+      "shortReason": "14 surprising but true facts magazine image lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:30",
+      "severity": "Moderate",
+      "reason": "The Gentle Giants: The Mountain Gorillas of Rwanda magazine image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 64,
+      "shortReason": "Gentle giants: the mountain gorillas of rwanda magazine image lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:31",
+      "severity": "Moderate",
+      "reason": "The The History of Human Thought, the Meaning of Life, and More Cake magazine image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 65,
+      "shortReason": "The history of human thought, the meaning of life, and more cake magazine image lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:32",
+      "severity": "Moderate",
+      "reason": "The Starting a Collection magazine image is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 66,
+      "shortReason": "Starting a collection magazine image lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:33",
+      "severity": "Moderate",
+      "reason": "The More from LSA Magazine heading is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 67,
+      "shortReason": "More from lsa magazine heading lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:34",
+      "severity": "Moderate",
+      "reason": "The magazine story 1 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 68,
+      "shortReason": "Magazine story 1 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:35",
+      "severity": "Moderate",
+      "reason": "The magazine story 1 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 69,
+      "shortReason": "Magazine story 1 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:36",
+      "severity": "Moderate",
+      "reason": "The magazine story 2 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 70,
+      "shortReason": "Magazine story 2 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:37",
+      "severity": "Moderate",
+      "reason": "The magazine story 2 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 71,
+      "shortReason": "Magazine story 2 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:38",
+      "severity": "Moderate",
+      "reason": "The magazine story 3 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 72,
+      "shortReason": "Magazine story 3 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:39",
+      "severity": "Moderate",
+      "reason": "The magazine story 3 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 73,
+      "shortReason": "Magazine story 3 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:40",
+      "severity": "Moderate",
+      "reason": "The magazine story 4 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 74,
+      "shortReason": "Magazine story 4 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:41",
+      "severity": "Moderate",
+      "reason": "The magazine story 4 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 75,
+      "shortReason": "Magazine story 4 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:42",
+      "severity": "Moderate",
+      "reason": "The magazine story 5 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 76,
+      "shortReason": "Magazine story 5 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:43",
+      "severity": "Moderate",
+      "reason": "The magazine story 5 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 77,
+      "shortReason": "Magazine story 5 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:44",
+      "severity": "Moderate",
+      "reason": "The magazine story 6 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 78,
+      "shortReason": "Magazine story 6 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:45",
+      "severity": "Moderate",
+      "reason": "The magazine story 6 image or overlay is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 79,
+      "shortReason": "Magazine story 6 image or overlay lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:46",
+      "severity": "Moderate",
+      "reason": "The All News link is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 80,
+      "shortReason": "All news link lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:4:47",
+      "severity": "Moderate",
+      "reason": "The footer is outside a landmark. Landmark navigation can miss this part of the homepage, although users can still reach it in document order. This is one instance of the broader missing-main/region structure issue, rather than a separate blocked task.",
+      "fix": "Place the page content inside the new <main> landmark; keep repeated site header and footer inside appropriate <header> and <footer> landmarks, then rerun axe.",
+      "rank": 81,
+      "shortReason": "Footer lies outside landmarks; sequential access remains possible, and the missing main landmark is the shared cause."
+    },
+    {
+      "id": "violation:5:0",
+      "severity": "Moderate",
+      "reason": "The Skip to Content link has tabindex=\"1\", which moves it ahead of the natural tab order. This can make keyboard focus order confusing, although the skip destination may still work; the LLM rating is lower than axe’s Serious rating for that reason.",
+      "fix": "Remove the positive tabindex; keep the skip link naturally focusable and verify its #content target.",
+      "rank": 6,
+      "shortReason": "Positive tabindex disrupts focus order; the skip link remains usable, so Moderate rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:0",
+      "severity": "Moderate",
+      "reason": "Contrast for the hero headline needs manual review because complex text shadows prevent a reliable automated measurement. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually measure the hero headline without relying on the text shadow to supply contrast; adjust foreground/background colors if needed.",
+      "rank": 11,
+      "shortReason": "Hero headline contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:1",
+      "severity": "Serious",
+      "reason": "Contrast for the admissions call to action needs manual review because overlapping content prevents axe from resolving the background color. This admissions action is prominent, so unreadable text could substantially hinder a primary task. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the admissions call to action in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 10,
+      "shortReason": "Admissions call to action contrast is unverified; a key admissions action could have a significant barrier."
+    },
+    {
+      "id": "needs-review:0:2",
+      "severity": "Moderate",
+      "reason": "Contrast for the first featured-news title needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the first featured-news title in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 12,
+      "shortReason": "First featured-news title contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:3",
+      "severity": "Moderate",
+      "reason": "Contrast for the first featured-news description needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the first featured-news description in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 13,
+      "shortReason": "First featured-news description contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:4",
+      "severity": "Moderate",
+      "reason": "Contrast for the first featured-news Read More link needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the first featured-news Read More link in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 14,
+      "shortReason": "First featured-news read more link contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:5",
+      "severity": "Moderate",
+      "reason": "Contrast for the second featured-news title needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the second featured-news title in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 15,
+      "shortReason": "Second featured-news title contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:6",
+      "severity": "Moderate",
+      "reason": "Contrast for the second featured-news description needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the second featured-news description in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 16,
+      "shortReason": "Second featured-news description contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:7",
+      "severity": "Moderate",
+      "reason": "Contrast for the second featured-news Read More link needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the second featured-news Read More link in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 17,
+      "shortReason": "Second featured-news read more link contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:8",
+      "severity": "Moderate",
+      "reason": "Contrast for the support message needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually test the support message against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.",
+      "rank": 18,
+      "shortReason": "Support message contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:9",
+      "severity": "Moderate",
+      "reason": "Contrast for the support Learn More link needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually test the support Learn More link against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.",
+      "rank": 19,
+      "shortReason": "Support learn more link contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:10",
+      "severity": "Moderate",
+      "reason": "Contrast for the Look to Michigan introductory text needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually test the Look to Michigan introductory text against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.",
+      "rank": 20,
+      "shortReason": "Look to michigan introductory text contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:11",
+      "severity": "Moderate",
+      "reason": "Contrast for the italic Look to Michigan phrase needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually test the italic Look to Michigan phrase against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.",
+      "rank": 21,
+      "shortReason": "Italic look to michigan phrase contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:12",
+      "severity": "Moderate",
+      "reason": "Contrast for the Look to Michigan heading needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually test the Look to Michigan heading against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.",
+      "rank": 22,
+      "shortReason": "Look to michigan heading contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:13",
+      "severity": "Moderate",
+      "reason": "Contrast for the Look to Michigan support message needs manual review because a background image prevents axe from measuring the contrast. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually test the Look to Michigan support message against the lightest and darkest parts of its background image; add a solid overlay or change text styling if needed.",
+      "rank": 23,
+      "shortReason": "Look to michigan support message contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:14",
+      "severity": "Moderate",
+      "reason": "Contrast for the Look to Michigan Learn More link needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the Look to Michigan Learn More link in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 24,
+      "shortReason": "Look to michigan learn more link contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:15",
+      "severity": "Moderate",
+      "reason": "Contrast for the student-life call to action needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the student-life call to action in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 25,
+      "shortReason": "Student-life call to action contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:16",
+      "severity": "Moderate",
+      "reason": "Contrast for the magazine call to action needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the magazine call to action in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 26,
+      "shortReason": "Magazine call to action contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:17",
+      "severity": "Moderate",
+      "reason": "Contrast for the first magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually measure the first magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.",
+      "rank": 27,
+      "shortReason": "First magazine story tile title contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:18",
+      "severity": "Moderate",
+      "reason": "Contrast for the second magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually measure the second magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.",
+      "rank": 28,
+      "shortReason": "Second magazine story tile title contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:19",
+      "severity": "Moderate",
+      "reason": "Contrast for the third magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually measure the third magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.",
+      "rank": 29,
+      "shortReason": "Third magazine story tile title contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:20",
+      "severity": "Moderate",
+      "reason": "Contrast for the fourth magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually measure the fourth magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.",
+      "rank": 30,
+      "shortReason": "Fourth magazine story tile title contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:21",
+      "severity": "Moderate",
+      "reason": "Contrast for the fifth magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually measure the fifth magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.",
+      "rank": 31,
+      "shortReason": "Fifth magazine story tile title contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:22",
+      "severity": "Moderate",
+      "reason": "Contrast for the sixth magazine story tile title needs manual review because a pseudo-element obscures the computed background. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Manually measure the sixth magazine story tile title text against its rendered pseudo-element in default, hover, and focus states; adjust colors if below the applicable threshold.",
+      "rank": 32,
+      "shortReason": "Sixth magazine story tile title contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    },
+    {
+      "id": "needs-review:0:23",
+      "severity": "Moderate",
+      "reason": "Contrast for the All News call to action needs manual review because overlapping content prevents axe from resolving the background color. A readability barrier is possible, but no failure is confirmed. This contextual rating reflects potential impact, not a verified contrast violation; axe marks the result incomplete.",
+      "fix": "Inspect the All News call to action in its rendered default, hover, and focus states; measure its actual foreground and background colors and correct any failing state.",
+      "rank": 33,
+      "shortReason": "All news call to action contrast is unverified; rated Moderate pending manual measurement rather than axe Serious."
+    }
+  ]
+}
